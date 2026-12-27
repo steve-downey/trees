@@ -105,7 +105,7 @@ auto make_leaf(const Alloc &alloc, MeasFn &&mf, T value) -> ElemPtr<T, Tag> {
     EA ea(alloc);
     auto m = mf(value);
     return std::allocate_shared<const Elem<T, Tag>>(
-        ea, Elem<T, Tag>{std::move(m),
+        ea, Elem<T, Tag>{{std::move(m)},
                          typename Elem<T, Tag>::Leaf{std::move(value)}});
 }
 
@@ -117,8 +117,9 @@ auto make_node2(const Alloc &alloc, ElemPtr<T, Tag> a, ElemPtr<T, Tag> b)
     EA ea(alloc);
     auto m = tag_op<Tag>(a->d_measure, b->d_measure);
     return std::allocate_shared<const Elem<T, Tag>>(
-        ea, Elem<T, Tag>{std::move(m), typename Elem<T, Tag>::Node2{
-                                           std::move(a), std::move(b)}});
+        ea,
+        Elem<T, Tag>{{std::move(m)},
+                     typename Elem<T, Tag>::Node2{std::move(a), std::move(b)}});
 }
 
 template <typename T, typename Tag, typename Alloc>
@@ -129,7 +130,7 @@ auto make_node3(const Alloc &alloc, ElemPtr<T, Tag> a, ElemPtr<T, Tag> b,
     EA ea(alloc);
     auto m = tag_op<Tag>(tag_op<Tag>(a->d_measure, b->d_measure), c->d_measure);
     return std::allocate_shared<const Elem<T, Tag>>(
-        ea, Elem<T, Tag>{std::move(m),
+        ea, Elem<T, Tag>{{std::move(m)},
                          typename Elem<T, Tag>::Node3{
                              std::move(a), std::move(b), std::move(c)}});
 }

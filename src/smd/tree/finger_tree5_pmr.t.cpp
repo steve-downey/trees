@@ -223,6 +223,18 @@ struct GlobalAllocGuard {
 
 } // namespace
 
+// ThreadSanitizer's runtime defines these operators itself, so a second
+// definition does not link. The counts are only reported, never asserted.
+#if defined(__has_feature)
+#if __has_feature(thread_sanitizer)
+#define SMD_TREE_TSAN_OWNS_NEW
+#endif
+#endif
+#if defined(__SANITIZE_THREAD__)
+#define SMD_TREE_TSAN_OWNS_NEW
+#endif
+
+#ifndef SMD_TREE_TSAN_OWNS_NEW
 void *operator new(std::size_t n) {
     ++g_global_new_count;
     return std::malloc(n);
@@ -247,6 +259,7 @@ void operator delete[](void *p, std::size_t) noexcept {
     ++g_global_delete_count;
     std::free(p);
 }
+#endif
 
 // An allocator-aware value type that tracks which resource it was
 // constructed with.  Uses scoped_allocator_adaptor semantics.

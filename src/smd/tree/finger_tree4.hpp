@@ -110,7 +110,7 @@ template <typename T, typename Tag>
 auto make_node2(ElemPtr<T, Tag> a, ElemPtr<T, Tag> b) -> ElemPtr<T, Tag> {
     auto m = tag_op<Tag>(a->d_measure, b->d_measure);
     return std::make_shared<const Elem<T, Tag>>(
-        Elem<T, Tag>{std::move(m),
+        Elem<T, Tag>{{std::move(m)},
                      typename Elem<T, Tag>::Node2{std::move(a), std::move(b)}});
 }
 
