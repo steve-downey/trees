@@ -10,7 +10,7 @@ add_executable(cpo_example cpo_example.cpp)
 target_link_libraries(cpo_example PRIVATE smd::conceptmap)
 
 add_executable(fixpoint_tree_example fixpoint_tree_example.cpp)
-target_compile_features(fixpoint_tree_example PRIVATE cxx_std_23)
+target_compile_features(fixpoint_tree_example PRIVATE cxx_std_26)
 
 install(
     TARGETS map_example cpo_example fixpoint_tree_example
