@@ -38,7 +38,8 @@ namespace {
 
 struct WeightTag {
     int value;
-    friend auto operator==(const WeightTag &, const WeightTag &)
+    [[maybe_unused]] friend auto operator==(const WeightTag &,
+                                            const WeightTag &)
         -> bool = default;
     friend auto operator>=(WeightTag a, WeightTag b) -> bool {
         return a.value >= b.value;

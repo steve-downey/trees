@@ -12,7 +12,7 @@ target_sources(
     smd.fixpoint
     PUBLIC FILE_SET smd_fixpoint_headers TYPE HEADERS BASE_DIRS .
 )
-target_compile_features(smd.fixpoint INTERFACE cxx_std_23)
+target_compile_features(smd.fixpoint INTERFACE cxx_std_26)
 
 add_library(smd.thunk INTERFACE)
 add_library(smd::thunk ALIAS smd.thunk)
